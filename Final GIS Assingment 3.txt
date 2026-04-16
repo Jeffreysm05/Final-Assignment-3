@@ -1,0 +1,38 @@
+Here is the clean, production-ready code with all comments and instructional text removed. You can copy and paste this directly into an `.html` file.
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Map</title>
+    <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/esri-leaflet@3.0.12/dist/esri-leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/ynunokawa/L.esri.WebMap/dist/esri-leaflet-webmap.js"></script>
+    <style>
+        body { margin: 0; padding: 0; }
+        #map { position: absolute; top: 0; bottom: 0; right: 0; left: 0; }
+    </style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<script>
+    const webmapId = 'e2680e8acb2549ab9242adf29d450daa';
+    const map = L.map('map').setView([43.2387, -79.8881], 13);
+
+    L.esri.webMap(webmapId, { map: map }).on('load', function() {
+        console.log("Success");
+    }).on('error', function(err) {
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap'
+        }).addTo(map);
+    });
+</script>
+
+</body>
+</html>
+```
